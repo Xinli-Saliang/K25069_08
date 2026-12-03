@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>運命の占い</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+
+<body>
+    <main class="card">
+        <p class="subtitle">✦ THE ORACLE ✦</p>
+
+        <h1>運命の占い</h1>
+
+        <p class="description">
+            星が導く、今日のあなたの運勢。<br>
+            名前と生年月日から運命を読み解きます。
+        </p>
+
+        <form action="/uranai/play" method="POST">
+            <div class="form-group">
+                <label for="name">お名前</label>
+                <input type="text" id="name" name="name" placeholder="お名前を入力してください">
+            </div>
+
+            <div class="form-group">
+                <label for="birthday">生年月日</label>
+                <input type="date" id="birthday" name="birthday">
+            </div>
+
+            <button type="submit">✦ 運命を占う</button>
+        </form>
+
+        <div class="links">
+            <a href="/">トップページに戻る</a>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>占い結果 | 運命の占い</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+
+<body>
+    <main class="card">
+        <p class="subtitle">✦ YOUR DESTINY ✦</p>
+
+        <h1>運命の占い結果</h1>
+
+        {% if name %}
+        <p class="description">{{ name }}さんの今日の運勢</p>
+        {% endif %}
+
+        <p class="result-label">FORTUNE LEVEL</p>
+
+        <div class="result-number">
+            {{ rank }} <span>/ 5</span>
+        </div>
+
+        <div class="result-message">
+            {{ message }}
+        </div>
+
+        <div class="links">
+            <a href="/uranai">✦ もう一度占う</a>
+            <a href="/">トップページに戻る</a>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,172 @@
+/* 占いアプリ：星空とゴールドをテーマにしたデザイン */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+    color: #f5f0e8;
+    background:
+        radial-gradient(ellipse at 20% 20%, #34345c 0%, transparent 45%),
+        radial-gradient(ellipse at 85% 85%, #242b50 0%, transparent 40%),
+        #0c1020;
+}
+
+/* 中央のカード */
+.card {
+    width: 100%;
+    max-width: 520px;
+    padding: 45px 40px;
+    text-align: center;
+    background: rgba(23, 27, 46, 0.94);
+    border: 1px solid rgba(218, 183, 112, 0.45);
+    border-radius: 22px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.45);
+}
+
+/* 見出し */
+.subtitle {
+    color: #d9ba80;
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+h1 {
+    margin: 15px 0;
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+    font-size: 34px;
+    font-weight: normal;
+    letter-spacing: 4px;
+    color: #f3dfb4;
+}
+
+.description {
+    color: #bcbfd0;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* 入力フォーム */
+form {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: #e0c58d;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    color: #ffffff;
+    background: #12182c;
+    border: 1px solid #51536a;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #d9ba80;
+    box-shadow: 0 0 0 3px rgba(217, 186, 128, 0.15);
+}
+
+input[type="date"] {
+    color-scheme: dark;
+}
+
+/* 占うボタン */
+button {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #dfc58e, #a9884e);
+    border: none;
+    border-radius: 9px;
+    color: #171527;
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(217, 186, 128, 0.25);
+}
+
+/* 占い結果 */
+.result-label {
+    margin-top: 35px;
+    color: #d9ba80;
+    font-size: 15px;
+}
+
+.result-number {
+    margin: 15px 0;
+    font-family: Georgia, serif;
+    font-size: 76px;
+    color: #f2d796;
+    text-shadow: 0 0 25px rgba(217, 186, 128, 0.25);
+}
+
+.result-number span {
+    font-size: 25px;
+    color: #a9a5b4;
+}
+
+.result-message {
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(217, 186, 128, 0.08);
+    border: 1px solid rgba(217, 186, 128, 0.25);
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+/* 戻るリンク */
+.links {
+    margin-top: 30px;
+}
+
+.links a {
+    display: inline-block;
+    margin: 8px 12px;
+    color: #cdb582;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+    .card {
+        padding: 35px 22px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .result-number {
+        font-size: 64px;
+    }
+}
