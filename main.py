@@ -95,6 +95,28 @@ def janken_play():
 
 
 
+# 占いアプリの入力画面
+@app.route('/uranai')
+def uranai():
+    return render_template('uranai_form.html')
+
+
+# 占いアプリの結果画面
+@app.route('/uranai/play', methods=["POST"])
+def uranai_play():
+    name = request.form.get("name", "")
+    birthday = request.form.get("birthday", "")
+
+    # 占い計算は次のステップで実装
+    message = "占い結果の計算機能は準備中です。"
+
+    return render_template(
+        'uranai_play.html',
+        name=name,
+        birthday=birthday,
+        message=message
+    )
+
 
 if __name__ == '__main__':
     app.run(host="0.0.0.0", port=8888, debug=True)
