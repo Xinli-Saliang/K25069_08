@@ -76,13 +76,23 @@ def janken_play():
         else:
             result_message = "後出しはダメです。"
 
+    # プレイヤーが勝利したかを判定
+    is_win = (
+        (hand == "rock" and cpu == "scissor")
+        or (hand == "scissor" and cpu == "paper")
+        or (hand == "paper" and cpu == "rock")
+    )
+
+    
     return render_template(
         'janken_play.html',
         result_message=result_message,
         name=name,
         hand=hand,
-        cpu=cpu
+        cpu=cpu,
+        is_win=is_win
     )
+
 
 
 
