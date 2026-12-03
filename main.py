@@ -2,6 +2,9 @@
 from flask import Flask, request, render_template
 import random  # ランダムデータ作成のためのライブラリ
 
+from datetime import datetime
+
+
 app = Flask(__name__)
 
 
@@ -102,20 +105,58 @@ def uranai():
 
 
 # 占いアプリの結果画面
+
 @app.route('/uranai/play', methods=["POST"])
 def uranai_play():
-    name = request.form.get("name", "")
+    # 入力された名前と生年月日を取得
+    name = request.form.get("name", "").strip()
     birthday = request.form.get("birthday", "")
 
-    # 占い計算は次のステップで実装
-    message = "占い結果の計算機能は準備中です。"
+    # 初期値（入力不備の場合）
+    rank = 1
+    message = "入力不備で占えませんでした"
+
+    if name and birthday:
+        try:
+            # 生年月日を日付として変換
+            birth_date = datetime.strptime(birthday, "%Y-%m-%d")
+
+            # 今日の日付と生年月日を整数に変換
+            today_int = int(datetime.now().strftime("%Y%m%d"))
+            birth_int = int(birth_date.strftime("%Y%m%d"))
+
+            # 課題指定の計算式
+            diff = abs(today_int - birth_int)
+            index = (diff * len(name)) % 5
+
+            # 5段階の占い結果
+            results_table = [5, 1, 3, 2, 4]
+            rank = results_table[index]
+
+            # 各結果に対応するメッセージ
+            messages = {
+                1: "今日は慎重に行動すると良いでしょう。",
+                2: "小さな幸運が訪れる予感です。",
+                3: "新しいことに挑戦するチャンスです。",
+                4: "努力が実を結ぶ素晴らしい一日です。",
+                5: "最高の運勢！思い切った行動が吉です！"
+            }
+
+            message = messages[rank]
+
+        except ValueError:
+            # 生年月日が正しい日付ではない場合
+            rank = 1
+            message = "入力不備で占えませんでした"
 
     return render_template(
         'uranai_play.html',
         name=name,
         birthday=birthday,
+        rank=rank,
         message=message
     )
+
 
 
 if __name__ == '__main__':
